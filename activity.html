@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>activity / not-lost-soul</title><link rel="stylesheet" href="style.css"></head><body><canvas id="trail"></canvas><nav><a href="index.html">home</a><a href="pacman.html">pac-man</a><a href="repos.html">repos</a><a href="terminal.html">terminal</a><a class=on href="activity.html">activity</a><a href="root.html">root</a><a href="https://github.com/not-lost-soul">github</a><button id="theme">theme</button></nav><main><div hidden>
+<canvas id="hero" aria-label="ARSH drawn in ASCII characters"></canvas>
+
+<pre id="clock"></pre><div class="row" id="stats"></div>
+</div><div hidden><h2 id="game">$ ./pacman --contributions</h2><div class="scroll"><canvas id="map" height="130"></canvas></div>
+<p id="score">loading contributions...</p><canvas id="pac" height="50" aria-hidden="true"></canvas>
+</div><div hidden><h2 id="work">$ ls ~/repos</h2><div id="repos"></div><h2>$ languages</h2><div id="langs"></div>
+</div><div hidden><h2 id="shell">$ terminal</h2><div id="term">type help</div><input id="cmd" aria-label="terminal command" placeholder="help">
+</div><div><h2 id="live">$ tail -f activity</h2><div id="feed">loading...</div>
+<div class="row"><p><a href="https://github.com/not-lost-soul?tab=repositories">all repos</a><a href="https://github.com/not-lost-soul?tab=stars">stars</a><a href="https://github.com/not-lost-soul?tab=followers">followers</a></p></div>
+
+</div></main><script src="app.js"></script><script src="bg.js"></script></body></html>

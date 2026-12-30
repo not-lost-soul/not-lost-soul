@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>root@arsh</title>
+<style>:root{--acc:#39ff14}body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#000;color:var(--acc);font:16px ui-monospace,Consolas,monospace}
+button{font:inherit;color:var(--acc);background:#000;border:1px solid var(--acc);padding:12px 20px;cursor:pointer}
+pre{font-size:min(3.4vw,22px);line-height:1.1;margin:0}.hit{color:#ff2b2b;animation:z .5s ease-out}@keyframes z{from{transform:scale(.1)}to{transform:scale(1.15)}}</style></head><body>
+<div id="v"><pre id="log"></pre><button id="b">[ decrypt ]</button></div>
+<script src="bg.js"></script>
+<script>
+const L=['> connecting to 10.0.13.37 ...','> bypassing firewall ...... ok','> vault found: 1 file'],log=document.getElementById('log');let i=0;
+const t=setInterval(()=>{log.textContent+=L[i++]+'\n\n';if(i===L.length)clearInterval(t)},600);
+const F=String.raw`
+      _______________
+   .-'               '-.
+  /    _____   _____    \
+ |    /#####\ /#####\    |
+ |    \##@##/ \##@##/    |
+ |            ^          |
+  \    |VVVVVVVVVVV|    /
+   |   |           |   |
+   |   |^^^^^^^^^^^|   |
+    '.______________.'`;
+document.getElementById('b').onclick=()=>{
+ const a=new AudioContext(),out=a.createGain();out.gain.value=.5;out.connect(a.destination);
+ [180,233,911,1370].forEach(f=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,a.currentTime);o.frequency.exponentialRampToValueAtTime(f*2.2,a.currentTime+.3);o.frequency.exponentialRampToValueAtTime(f*.6,a.currentTime+1.4);
+  const g=a.createGain();g.gain.setValueAtTime(.25,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.5);o.connect(g);g.connect(out);o.start();o.stop(a.currentTime+1.5)});
+ const p=document.createElement('pre');p.className='hit';p.textContent=F;document.getElementById('v').replaceChildren(p);
+ setTimeout(()=>location.href='index.html',2200);
+};
+</script></body></html>
